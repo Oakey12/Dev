@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Go + Docker Pet Project</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; background: #0f172a; color: #f8fafc; }
+        .card { background: #1e293b; padding: 20px; border-radius: 10px; border: 1px solid #334155; }
+        .badge { background: #10b981; color: #022c22; padding: 4px 10px; border-radius: 99px; font-weight: bold; font-size: 0.85em; }
+        code { background: #0f172a; padding: 2px 6px; border-radius: 4px; color: #38bdf8; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🚀 Go + Docker DevOps Pet <span class="badge">ONLINE</span></h2>
+        <p><strong>Окружение (ENV):</strong> <code>{{.Env}}</code></p>
+        <p><strong>Hostname контейнера:</strong> <code>{{.Hostname}}</code></p>
+        <p><strong>Счетчик визитов (Redis):</strong> <code>{{.Visits}}</code></p>
+        <p><strong>Hello:</strong></p>
+        <hr style="border-color: #14cb7f;">
+        <p style="font-size: 0.9em; color: #94a3b8;">Эндпоинт здоровья: <a href="/health" style="color: #38bdf8;">/health</a></p>
+    </div>
+</body>
+</html>
