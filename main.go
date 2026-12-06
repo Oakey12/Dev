@@ -14,7 +14,9 @@ import (
 
 	"github.com/redis/go-redis/v9"
 )
+
 // Вшиваем HTML прямо в бинарник, чтобы не тащить папку templates в финальный Docker-образ
+//
 //go:embed templates/index.html
 var templateFS embed.FS
 
@@ -50,7 +52,8 @@ func main() {
 				visits = "Ошибка Redis: " + err.Error()
 			} else {
 				visits = strconv.FormatInt(val, 10)
-			}		}
+			}
+		}
 
 		data := PageData{
 			Env:      appEnv,
@@ -87,7 +90,7 @@ func main() {
 			log.Fatalf("Ошибка сервера: %v", err)
 		}
 	}()
-
+	//test
 	// Graceful Shutdown (важно для Docker stop!)
 	quit := make(chan os.Signal, 1)
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
